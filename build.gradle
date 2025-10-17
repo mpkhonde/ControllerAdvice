@@ -1,0 +1,45 @@
+plugins {
+    // Grundläggande plugins för Java och Spring Boot
+    id 'java'
+    id 'org.springframework.boot' version '3.5.6'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'se.projektarbete'
+version = '0.0.1-SNAPSHOT'
+description = 'ControllerAdvice'
+
+java {
+    toolchain {
+        // Java-version (ska matcha din JDK)
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    // Härifrån laddas alla dependencies
+    mavenCentral()
+}
+
+dependencies {
+    // --- SPRING DEPENDENCIES ---
+    // För REST API och Controllers
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    // För validering (@Valid, @NotBlank, @DecimalMin, etc)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    // För databasåtkomst via JPA (Hibernate)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // --- POSTGRESQL DRIVER ---
+    // Krävs för att Spring Boot ska kunna prata med PostgreSQL
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // --- TESTING ---
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    // Gör så att JUnit 5 används för tester
+    useJUnitPlatform()
+}
